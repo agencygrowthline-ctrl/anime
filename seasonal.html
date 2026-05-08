@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover currently airing seasonal anime. Browse what's new this season on AniVerse." />
+  <title>Seasonal Anime — AniVerse</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<div class="gradient-bg" aria-hidden="true"></div>
+
+<!-- ── Navbar ───────────────────────────────────────────────── -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="nav-logo" aria-label="AniVerse Home">
+      <span class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </span>
+      AniVerse
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="browse.html"   class="nav-link">Browse</a></li>
+      <li><a href="top.html"      class="nav-link">Top Anime</a></li>
+      <li><a href="seasonal.html" class="nav-link active" aria-current="page">Seasonal</a></li>
+    </ul>
+
+    <div class="nav-search" role="search">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="nav-search-input"
+        placeholder="Search anime…"
+        autocomplete="off"
+        aria-label="Search anime"
+        aria-controls="search-suggestions"
+      />
+      <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+    </div>
+
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <a href="index.html"    class="nav-link">Home</a>
+  <a href="browse.html"   class="nav-link">Browse</a>
+  <a href="top.html"      class="nav-link">Top Anime</a>
+  <a href="seasonal.html" class="nav-link active">Seasonal</a>
+</div>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <h1>Seasonal Anime</h1>
+      <p>Currently airing anime this season — fresh episodes every week.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:80px">
+    <div class="cards-grid-lg" id="seasonal-browse-grid" role="list" aria-label="Seasonal anime" aria-live="polite">
+      <!-- Populated by app.js -->
+    </div>
+    <nav id="seasonal-pagination" class="pagination" role="navigation" aria-label="Pagination"></nav>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </span>
+          AniVerse
+        </a>
+        <p>Your ultimate anime discovery hub. Powered by the Jikan API.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse Anime</a></li>
+          <li><a href="top.html">Top Anime</a></li>
+          <li><a href="seasonal.html">Seasonal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Genres</h4>
+        <ul class="footer-links">
+          <li><a href="browse.html?genre=1&genre_name=Action">Action</a></li>
+          <li><a href="browse.html?genre=4&genre_name=Comedy">Comedy</a></li>
+          <li><a href="browse.html?genre=22&genre_name=Romance">Romance</a></li>
+          <li><a href="browse.html?genre=10&genre_name=Fantasy">Fantasy</a></li>
+          <li><a href="browse.html?genre=24&genre_name=Sci-Fi">Sci-Fi</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="https://myanimelist.net" target="_blank" rel="noopener">MyAnimeList</a></li>
+          <li><a href="https://jikan.moe" target="_blank" rel="noopener">Jikan API</a></li>
+          <li><a href="https://anilist.co" target="_blank" rel="noopener">AniList</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 AniVerse. Data from <a href="https://jikan.moe" target="_blank" rel="noopener">Jikan API</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

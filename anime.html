@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Anime details — synopsis, characters, related titles, and more on AniVerse." />
+  <title>Anime Details — AniVerse</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Extra detail-page styles -->
+  <style>
+    /* Trailer section */
+    #trailer-embed { margin-top: 0; }
+
+    /* streaming badge */
+    .stream-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .stream-link:hover {
+      background: rgba(139,92,246,0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Score ring */
+    .score-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--surface-2) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .score-ring::after {
+      content: '';
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--surface);
+    }
+    .score-ring-value {
+      position: relative;
+      z-index: 1;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      line-height: 1;
+    }
+    .score-ring-value small {
+      display: block;
+      font-size: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Back button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 8px 0;
+      margin-bottom: 8px;
+      transition: color var(--transition);
+    }
+    .back-btn:hover { color: var(--accent); }
+    .back-btn svg { width: 16px; height: 16px; }
+
+    /* Responsive detail hero */
+    @media (max-width: 600px) {
+      .detail-poster { width: 120px; }
+      .detail-title  { font-size: 1.5rem; }
+      .detail-body   { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="gradient-bg" aria-hidden="true"></div>
+
+<!-- ── Navbar ───────────────────────────────────────────────── -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="nav-logo" aria-label="AniVerse Home">
+      <span class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </span>
+      AniVerse
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="browse.html"   class="nav-link">Browse</a></li>
+      <li><a href="top.html"      class="nav-link">Top Anime</a></li>
+      <li><a href="seasonal.html" class="nav-link">Seasonal</a></li>
+    </ul>
+
+    <div class="nav-search" role="search">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="nav-search-input"
+        placeholder="Search anime…"
+        autocomplete="off"
+        aria-label="Search anime"
+        aria-controls="search-suggestions"
+      />
+      <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+    </div>
+
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <a href="index.html"    class="nav-link">Home</a>
+  <a href="browse.html"   class="nav-link">Browse</a>
+  <a href="top.html"      class="nav-link">Top Anime</a>
+  <a href="seasonal.html" class="nav-link">Seasonal</a>
+</div>
+
+<main>
+
+  <!-- ── Detail Hero ──────────────────────────────────────────── -->
+  <section class="detail-hero" aria-label="Anime banner">
+    <!-- Background image -->
+    <div class="detail-hero-bg" aria-hidden="true">
+      <img id="detail-bg-img" src="" alt="" />
+    </div>
+
+    <div class="container">
+      <!-- Back link -->
+      <a href="javascript:history.back()" class="back-btn" aria-label="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back
+      </a>
+
+      <div class="detail-hero-content">
+        <!-- Poster -->
+        <div class="detail-poster" role="img" aria-label="Anime poster">
+          <img
+            id="detail-poster-img"
+            src=""
+            alt=""
+            loading="eager"
+            onerror="this.src='https://via.placeholder.com/200x300/161827/8b5cf6?text=No+Image'"
+          />
+        </div>
+
+        <!-- Info -->
+        <div class="detail-info">
+          <h1 class="detail-title" id="detail-title">
+            <span class="skeleton" style="width:300px;height:2.5rem;display:inline-block"></span>
+          </h1>
+          <p class="detail-title-native" id="detail-title-native"></p>
+
+          <!-- Badges: score, rank, eps, status -->
+          <div class="detail-badges" id="detail-badges" aria-label="Anime stats">
+            <span class="badge skeleton" style="width:70px;height:26px"></span>
+            <span class="badge skeleton" style="width:80px;height:26px"></span>
+            <span class="badge skeleton" style="width:100px;height:26px"></span>
+          </div>
+
+          <!-- Genres -->
+          <div class="detail-genres" id="detail-genres" role="list" aria-label="Genres">
+            <span class="detail-genre-tag skeleton" style="width:60px;height:26px"></span>
+            <span class="detail-genre-tag skeleton" style="width:80px;height:26px"></span>
+            <span class="detail-genre-tag skeleton" style="width:70px;height:26px"></span>
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="hero-actions" id="detail-actions" style="margin-top:8px">
+            <span class="btn skeleton" style="width:140px;height:40px"></span>
+            <span class="btn skeleton" style="width:100px;height:40px"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Detail Body ───────────────────────────────────────────── -->
+  <div class="container">
+    <div class="detail-body">
+
+      <!-- Left — main content -->
+      <div class="detail-main">
+
+        <!-- Synopsis -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/>
+              <line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/>
+            </svg>
+            Synopsis
+          </h2>
+          <p class="synopsis-text collapsed" id="detail-synopsis">Loading synopsis…</p>
+          <button class="synopsis-toggle" id="synopsis-toggle" style="display:none" aria-expanded="false">
+            Show more
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Trailer -->
+        <div class="detail-section" id="trailer-section">
+          <h2 class="detail-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+            Trailer
+          </h2>
+          <div id="trailer-embed">
+            <div class="loading-wrap"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <!-- Characters -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Characters
+          </h2>
+          <div class="characters-grid" id="chars-grid" role="list" aria-label="Characters">
+            <!-- Skeleton chars -->
+            <div class="char-card skeleton" style="height:80px"></div>
+            <div class="char-card skeleton" style="height:80px"></div>
+            <div class="char-card skeleton" style="height:80px"></div>
+            <div class="char-card skeleton" style="height:80px"></div>
+          </div>
+        </div>
+
+        <!-- Related Anime -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Related Anime
+          </h2>
+          <div class="related-grid cards-grid" id="related-grid" role="list" aria-label="Related anime">
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton skeleton-line w-full"></div><div class="skeleton skeleton-line w-3-4"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton skeleton-line w-full"></div><div class="skeleton skeleton-line w-3-4"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton skeleton-line w-full"></div><div class="skeleton skeleton-line w-3-4"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton skeleton-line w-full"></div><div class="skeleton skeleton-line w-3-4"></div></div></div>
+          </div>
+        </div>
+
+      </div><!-- /detail-main -->
+
+      <!-- Right — sidebar -->
+      <aside class="detail-sidebar" aria-label="Anime information">
+
+        <!-- Stats panel -->
+        <div class="stats-panel" style="margin-bottom:24px">
+          <div class="stats-panel-header">Information</div>
+          <div id="stats-body">
+            <!-- Skeleton rows -->
+            <div class="stats-row"><span class="skeleton" style="width:60px;height:12px"></span><span class="skeleton" style="width:80px;height:12px"></span></div>
+            <div class="stats-row"><span class="skeleton" style="width:70px;height:12px"></span><span class="skeleton" style="width:60px;height:12px"></span></div>
+            <div class="stats-row"><span class="skeleton" style="width:55px;height:12px"></span><span class="skeleton" style="width:100px;height:12px"></span></div>
+            <div class="stats-row"><span class="skeleton" style="width:65px;height:12px"></span><span class="skeleton" style="width:90px;height:12px"></span></div>
+            <div class="stats-row"><span class="skeleton" style="width:50px;height:12px"></span><span class="skeleton" style="width:70px;height:12px"></span></div>
+            <div class="stats-row"><span class="skeleton" style="width:60px;height:12px"></span><span class="skeleton" style="width:80px;height:12px"></span></div>
+          </div>
+        </div>
+
+        <!-- Score display -->
+        <div class="stats-panel" style="margin-bottom:24px">
+          <div class="stats-panel-header">Score</div>
+          <div style="padding:20px;display:flex;align-items:center;gap:16px">
+            <div class="score-ring" id="score-ring" style="--pct:0">
+              <div class="score-ring-value" id="score-ring-value">—<small>/10</small></div>
+            </div>
+            <div>
+              <div style="font-size:0.85rem;font-weight:600;color:var(--text)" id="score-desc">No score yet</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-top:3px" id="score-votes"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Streaming note -->
+        <div class="stats-panel">
+          <div class="stats-panel-header">Where to Watch</div>
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+            <a href="https://www.crunchyroll.com" target="_blank" rel="noopener" class="stream-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+              Crunchyroll
+            </a>
+            <a href="https://www.funimation.com" target="_blank" rel="noopener" class="stream-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+              Funimation
+            </a>
+            <a href="https://www.netflix.com" target="_blank" rel="noopener" class="stream-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+              Netflix
+            </a>
+            <p style="font-size:0.72rem;color:var(--text-faint);margin-top:4px;line-height:1.5">Availability varies by region. Check each platform for current licensing.</p>
+          </div>
+        </div>
+
+      </aside>
+
+    </div><!-- /detail-body -->
+  </div><!-- /container -->
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </span>
+          AniVerse
+        </a>
+        <p>Your ultimate anime discovery hub. Powered by the Jikan API — unofficial MyAnimeList API.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse Anime</a></li>
+          <li><a href="top.html">Top Anime</a></li>
+          <li><a href="seasonal.html">Seasonal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Genres</h4>
+        <ul class="footer-links">
+          <li><a href="browse.html?genre=1&genre_name=Action">Action</a></li>
+          <li><a href="browse.html?genre=4&genre_name=Comedy">Comedy</a></li>
+          <li><a href="browse.html?genre=22&genre_name=Romance">Romance</a></li>
+          <li><a href="browse.html?genre=10&genre_name=Fantasy">Fantasy</a></li>
+          <li><a href="browse.html?genre=24&genre_name=Sci-Fi">Sci-Fi</a></li>
+          <li><a href="browse.html?genre=7&genre_name=Mystery">Mystery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="https://myanimelist.net" target="_blank" rel="noopener">MyAnimeList</a></li>
+          <li><a href="https://jikan.moe" target="_blank" rel="noopener">Jikan API</a></li>
+          <li><a href="https://anilist.co" target="_blank" rel="noopener">AniList</a></li>
+          <li><a href="https://www.crunchyroll.com" target="_blank" rel="noopener">Crunchyroll</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 AniVerse. Anime data provided by <a href="https://jikan.moe" target="_blank" rel="noopener">Jikan API</a>.</p>
+      <p>Not affiliated with MyAnimeList or any streaming platform.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script>
+  // Score ring visual update — runs after detail page populates
+  (function() {
+    const observer = new MutationObserver(() => {
+      const ring = document.getElementById('score-ring');
+      const ringVal = document.getElementById('score-ring-value');
+      const desc = document.getElementById('score-desc');
+      const votes = document.getElementById('score-votes');
+      const badgeEl = document.querySelector('.badge-score');
+
+      if (badgeEl && ring) {
+        const scoreText = badgeEl.textContent.trim();
+        const scoreNum = parseFloat(scoreText);
+        if (!isNaN(scoreNum)) {
+          const pct = Math.round((scoreNum / 10) * 100);
+          ring.style.setProperty('--pct', pct);
+          ringVal.innerHTML = `${scoreNum}<small>/10</small>`;
+          desc.textContent = scoreNum >= 8.5 ? 'Masterpiece' :
+                             scoreNum >= 8   ? 'Great' :
+                             scoreNum >= 7   ? 'Good' :
+                             scoreNum >= 6   ? 'Fine' : 'Average';
+        }
+      }
+
+      const membersRow = Array.from(document.querySelectorAll('.stats-row')).find(r => r.querySelector('.stats-label')?.textContent === 'Members');
+      if (membersRow && votes) {
+        const val = membersRow.querySelector('.stats-value')?.textContent;
+        if (val) votes.textContent = `${val} members scored`;
+      }
+    });
+
+    observer.observe(document.getElementById('detail-badges') || document.body, {
+      childList: true, subtree: true
+    });
+  })();
+</script>
+</body>
+</html>
